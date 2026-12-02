@@ -659,6 +659,27 @@
   .foot .credit{ color:#4a3320; }
   .foot{ border-top-color:rgba(70,45,20,.3); }
 
+  /* ---------- pergamino con ilustraciones (referencia del usuario, 17 nov): papel oscuro y dibujos recortados de la imagen ---------- */
+  .hero::before, .legend::before{
+    background:
+      var(--paper-noise),
+      radial-gradient(circle at 12% 16%, rgba(120,70,25,.22) 0 5%, transparent 20%),
+      radial-gradient(circle at 88% 64%, rgba(110,62,22,.2) 0 6%, transparent 22%),
+      radial-gradient(120% 90% at 50% 42%, #d8b786 0%, #c9a06a 58%, #a97a48 100%);
+    border:none;
+    box-shadow:inset 0 0 70px 16px rgba(80,42,14,.6), inset 0 0 14px 3px rgba(45,22,6,.65), 0 18px 32px -14px rgba(0,0,0,.7);
+  }
+  .hero > *:not(.orn), .legend > *:not(.orn){ position:relative; z-index:1; }
+  .orn{ position:absolute; pointer-events:none; z-index:2; height:auto; user-select:none; }
+  .orn-acebo{ left:4px; top:4px; width:118px; }
+  .orn-farol{ right:6px; top:4px; width:64px; }
+  .orn-paisaje{ position:relative; display:block; width:min(calc(100% + 52px), 760px); margin:6px auto -26px; z-index:0; }
+  .hero .tagline, .legend p{ color:#2e1c0c; }
+  .hero .eyebrow, .legend .eyebrow{ color:#4a2a0a; }
+  .hero dt{ color:#4a2a0a; } .hero dd{ color:#2e1c0c; }
+  .legend .legend-toggle{ background:rgba(246,232,196,.55); }
+  .legend .oath{ margin:24px 4px 0; padding:15px 14px; border:3px double rgba(60,35,12,.7); border-radius:3px; font-style:italic; font-weight:500; color:#2e1c0c; background:rgba(246,232,196,.25); }
+
   /* ---------- mapa incrustado ---------- */
   dialog.mapdlg{ border:1px solid var(--line); border-radius:var(--radius); background:var(--night-panel); color:var(--ink); padding:14px; width:min(96vw,720px); max-height:94vh; }
   dialog.mapdlg::backdrop{ background:rgba(0,0,0,.6); }
@@ -703,8 +724,27 @@
   .geo-out .em{ font-size:26px; line-height:1; flex:none; }
   .geo-out small{ display:block; margin-top:4px; color:var(--ink-dim); font-size:12px; }
 
-  .mapwrap{ position:relative; border:3px double #6b4a30; border-radius:10px; overflow:hidden; background:#e8d9b0; }
-  .mapwrap::after{ content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 55px 6px rgba(92,58,20,.55); border-radius:7px; }
+  .mapwrap{ position:relative; overflow:hidden; background:#e8d9b0; clip-path:polygon(0% 0.7%,4% 0.7%,7% 0.3%,11% 0.9%,14% 0.1%,17.5% 0.2%,20.0% 0.9%,24.0% 1.4%,27.0% 0.9%,29.5% 0.1%,32.5% 1.3%,35.0% 1.2%,38.5% 0.7%,41.5% 0.8%,45.0% 0.7%,47.5% 0.7%,51.0% 0.6%,53.5% 1.1%,57.0% 1.1%,60.5% 0.0%,63.0% 0.6%,66.5% 0.6%,69.0% 1.3%,71.5% 0.3%,74.0% 0.7%,78.0% 0.6%,81.0% 1.2%,84.5% 0.5%,88.0% 0.5%,92.0% 1.1%,94.5% 0.2%,97.0% 0.0%,98.8% 3%,99.0% 5%,99.3% 7%,98.5% 9%,99.4% 11%,99.8% 13.5%,98.5% 16.0%,99.6% 18.0%,99.5% 21.0%,99.7% 23.0%,98.5% 25.5%,99.0% 28.5%,99.9% 30.5%,99.7% 32.5%,100.0% 35.0%,99.5% 38.0%,99.4% 40.5%,99.9% 42.5%,99.0% 45.5%,99.1% 47.5%,99.1% 50.0%,98.6% 52.0%,98.8% 54.5%,98.7% 56.5%,99.1% 58.5%,98.6% 61.0%,99.6% 64.0%,99.8% 66.0%,98.6% 69.0%,99.0% 71.0%,98.7% 73.5%,99.9% 76.5%,99.8% 78.5%,99.2% 80.5%,99.6% 83.0%,99.4% 86.0%,98.8% 88.5%,99.3% 91.5%,99.7% 94.5%,98.5% 97.5%,99.7% 99.5%,100% 99.0%,97.5% 99.6%,94.5% 98.9%,92.0% 99.6%,88.0% 99.6%,85.5% 99.7%,82.0% 99.2%,79.0% 99.9%,76.0% 98.7%,72.5% 99.0%,69.5% 99.1%,67.0% 99.3%,63.5% 98.9%,61.0% 100.0%,58.5% 99.3%,55.0% 99.5%,52.5% 99.9%,49.0% 98.9%,46.0% 98.8%,42.5% 99.5%,38.5% 98.6%,34.5% 98.6%,32.0% 98.7%,29.5% 99.1%,25.5% 99.4%,23.0% 99.1%,20.5% 99.9%,18.0% 98.5%,14.0% 98.9%,10.0% 98.6%,6.0% 99.3%,3.5% 99.2%,1.0% 99.5%,0.7% 97%,1.4% 95%,0.7% 93%,1.0% 90%,0.4% 87.5%,0.6% 85.5%,1.0% 83.5%,0.8% 81.5%,1.0% 79.0%,0.7% 76.5%,0.5% 74.5%,0.4% 71.5%,0.6% 68.5%,1.3% 66.5%,0.3% 64.0%,0.3% 61.5%,0.7% 59.5%,1.1% 57.5%,1.2% 55.0%,0.7% 53.0%,1.4% 50.5%,0.6% 48.0%,0.7% 45.0%,1.1% 42.5%,0.7% 39.5%,1.2% 37.5%,1.3% 35.0%,1.0% 33.0%,0.9% 30.5%,1.0% 28.0%,0.0% 25.0%,0.6% 23.0%,0.0% 21.0%,0.4% 18.5%,1.2% 16.5%,0.2% 13.5%,0.9% 11.5%,1.0% 8.5%,1.4% 6.0%,0.3% 3.0%,0.4% 0.5%); transform-origin:center; animation:unroll .85s cubic-bezier(.2,.8,.25,1) both; }
+  .mapwrap::before{ content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      radial-gradient(circle at 17% 24%, rgba(120,72,24,.26) 0 7%, transparent 21%),
+      radial-gradient(circle at 80% 68%, rgba(110,64,20,.22) 0 6%, transparent 19%),
+      radial-gradient(ellipse at 58% 10%, rgba(120,80,30,.18), transparent 26%),
+      radial-gradient(circle at 30% 82%, rgba(90,50,16,.2) 0 4%, transparent 14%),
+      linear-gradient(90deg, transparent 49.5%, rgba(70,40,10,.22) 50%, rgba(255,240,200,.28) 50.5%, transparent 51.2%),
+      linear-gradient(0deg, transparent 33%, rgba(70,40,10,.18) 33.4%, rgba(255,240,200,.24) 33.8%, transparent 34.4%); }
+  .mapwrap::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none; box-shadow:inset 0 0 26px 8px rgba(40,18,4,.8), inset 0 0 80px 14px rgba(92,58,20,.5); }
+  @keyframes unroll{ 0%{ transform:scaleY(.06); opacity:.3; } 60%{ opacity:1; } 100%{ transform:scaleY(1); opacity:1; } }
+  @keyframes flicker{ 0%,100%{ opacity:.55; } 18%{ opacity:.8; } 33%{ opacity:.45; } 52%{ opacity:.85; } 71%{ opacity:.5; } }
+  @keyframes spinring{ to{ transform:rotate(360deg); } }
+  .mapdlg h3{ text-align:center; letter-spacing:.04em; }
+  .mapdlg h3::before{ content:"\2766  "; color:var(--gold); } .mapdlg h3::after{ content:"  \2766"; color:var(--gold); }
+  .mapdlg .ring{ fill:none; stroke:#8b2a1a; stroke-width:1.6; stroke-dasharray:3 3.2; stroke-linecap:round; transform-box:fill-box; transform-origin:center; animation:spinring 18s linear infinite; }
+  .mapdlg .tree{ fill:#7d8348; stroke:#3a3a1c; stroke-width:.7; stroke-linejoin:round; opacity:.92; }
+  .mapdlg .trunk{ fill:#4a3320; }
+  .mapdlg .horreo .ink{ stroke:#3a2614; fill:#d9c08a; stroke-width:.9; stroke-linejoin:round; stroke-linecap:round; }
+  .mapdlg .horreo .roof{ fill:#a9553a; }
+  @media (prefers-reduced-motion: reduce){ .mapwrap, .mapdlg .lantern-glow, .mapdlg .ring{ animation:none; } }
   .mapdlg svg{ background:#e8d9b0; border-radius:0; max-height:60vh; }
   .mapdlg .b{ fill:#d3bd8e; stroke:#6b4a30; stroke-width:.9; opacity:1; }
   .mapdlg .b.house{ fill:#c9a878; stroke:#5a3d22; } .mapdlg .b.barn{ fill:#bf9266; stroke:#5a3d22; }
@@ -714,16 +754,44 @@
   .mapdlg .lm circle{ fill:#4a3320; }
   .mapdlg .sp circle{ fill:#5a3d22; stroke:#e8d9b0; stroke-width:2; }
   .mapdlg .sp text{ fill:#f4e8c8; }
-  .mapdlg .lantern-glow{ fill:#f3b43f; opacity:.35; transform-box:fill-box; transform-origin:center; animation:mpulse 1.8s ease-out infinite; }
+  .mapdlg .lantern-glow{ fill:url(#glow); opacity:.6; animation:flicker 2.3s ease-in-out infinite; }
   .mapdlg .deco text{ font-family:"Fraunces", Georgia, serif; font-weight:700; fill:#4a3320; text-anchor:middle; }
   .mapdlg .deco .ink{ stroke:#4a3320; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .mapdlg .deco .solid{ fill:#4a3320; }
+  /* ---------- mapa pintado (17 nov): terreno, casas con tejado de pizarra y ventanas encendidas ---------- */
+  .mapwrap{ padding:12px; background:radial-gradient(120% 90% at 50% 40%, #d8b786 0%, #c9a06a 60%, #a97a48 100%); }
+  .mapwrap::before{ display:none; }
+  .mapwrap::after{ box-shadow:inset 0 0 22px 6px rgba(60,30,8,.7); }
+  .mapdlg svg{ background:#3d6a33; border:2px solid #3a2614; border-radius:4px; box-shadow:0 0 0 1px #b8975a, inset 0 0 18px rgba(0,0,0,.45); max-height:56vh; position:relative; z-index:1; }
+  .mapdlg text.cart{ font-family:"Fraunces", Georgia, serif; font-style:italic; font-size:6.4px; fill:#3a2614; text-anchor:middle; }
+  .mapdlg .deco .ink{ stroke:#f2e3b4; }
+  .mapdlg .deco .solid{ fill:#f2e3b4; }
+  .mapdlg .deco text{ fill:#f2e3b4; stroke:#1f3a22; stroke-width:2px; paint-order:stroke; }
+  .mapdlg .lantern-glow{ opacity:.85; }
+  .mapdlg .ring{ stroke:#ffe9a8; stroke-width:1.5; }
+  .mw-holly{ position:absolute; z-index:4; width:64px; height:auto; pointer-events:none; }
+  .mw-holly.tl{ left:-2px; top:-2px; } .mw-holly.br{ right:-2px; bottom:-2px; transform:rotate(180deg); }
+  .map-legend{ margin:12px 0 0; padding:10px 12px; background:#efe0b4; border:1px solid #6b4a30; border-radius:6px; color:#3a2614; font-size:12.5px; line-height:1.45; }
+  .map-legend b{ font-family:"Fraunces", Georgia, serif; font-size:13.5px; letter-spacing:.03em; }
+  .map-legend ul{ list-style:none; margin:6px 0 4px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; }
+  .map-legend li{ display:flex; gap:6px; align-items:center; }
+  .map-legend i{ font-style:normal; width:18px; text-align:center; flex:none; }
+  .map-legend p{ margin:6px 0 0; font-style:italic; color:#5a3a16; }
+  @media (max-width:420px){ .map-legend ul{ grid-template-columns:1fr; } }
+  .mapdlg .deco text.ttl{ fill:#2e1c0c; stroke:none; font-size:14px; } .mapdlg .deco text.ttl2{ fill:#6a4210; stroke:none; font-size:7.5px; }
+  .mapwrap{ width:min(100%, 58vh); box-sizing:border-box; margin:0 auto; }
+  .mapdlg svg{ width:100%; max-height:none; margin:0; }
+  .mapdlg text.ttl{ font-family:"Fraunces", Georgia, serif; font-style:italic; font-weight:600; fill:#2e1c0c; text-anchor:middle; }
+  .mapdlg text.ttl2{ font-family:"IBM Plex Mono", monospace; letter-spacing:.16em; fill:#6a4210; text-anchor:middle; }
+  .map-legend svg{ width:16px; height:16px; max-height:none; border:0; box-shadow:none; background:none; border-radius:0; display:block; }
 </style>
 </head>
 <body>
 <div class="page">
 
   <header class="hero">
+    <img class="orn orn-acebo" src="ornamentos/acebo.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="orn orn-farol" src="ornamentos/farol.webp" alt="" aria-hidden="true" decoding="async">
     <div class="logo" role="img" aria-label="Logotipo de la Asociación de Vecinos Candor Fandos, Aciera-Quirós"></div>
 
     <p class="eyebrow">Aciera · Quirós · Asturias</p>
@@ -768,6 +836,7 @@
     <p class="oath">¿Ayudarás a Pegollín a recuperar las llamas perdidas?</p>
     </div>
     <button class="legend-toggle" id="legendToggle" type="button" aria-expanded="false">Leer la leyenda completa ↓</button>
+    <img class="orn orn-paisaje" src="ornamentos/paisaje.webp" alt="" aria-hidden="true" decoding="async">
   </section>
 
   <div class="cta-wrap">
@@ -829,7 +898,7 @@
 
   <footer class="foot">
     <p class="credit">Aciera, Quirós — hecho por y para el pueblo.</p>
-    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 3bc6bcf2</p>
+    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 16768f1c</p>
   </footer>
 
 </div>
@@ -843,8 +912,9 @@
 
 <dialog class="mapdlg" id="mapDlg" aria-labelledby="mdTitle">
   <h3 id="mdTitle">La casa que buscas</h3>
-  <p class="md-note" id="mdNote">La casa está marcada con el farol. Funciona sin cobertura: pulsa «¿Dónde estoy?» y el GPS del móvil te situará en el plano.</p>
-  <div class="mapwrap"><svg id="mdSvg" viewBox="0 0 479.5 535.8" role="img" aria-label="Plano antiguo de Aciera con la casa marcada con un farol"></svg></div>
+  <p class="md-note" id="mdNote">La casa está marcada con el candil de Pegollín. Funciona sin cobertura: pulsa «¿Dónde estoy?» y el GPS del móvil te situará en el plano.</p>
+  <div class="mapwrap"><svg id="mdSvg" viewBox="0 0 479.5 535.8" role="img" aria-label="Plano de Aciera con la casa marcada con el candil de Pegollín"></svg><img class="mw-holly tl" src="ornamentos/acebo.webp" alt="" aria-hidden="true"><img class="mw-holly br" src="ornamentos/acebo.webp" alt="" aria-hidden="true"></div>
+  <div class="map-legend"><b>La ruta de Pegollín</b><ul><li><i><svg viewBox="0 0 24 24"><path d="M12,23 C4,14 4,2 12,2 C20,2 20,14 12,23Z" fill="#7a4a1d" stroke="#3a2614" stroke-width="1.2"/><circle cx="12" cy="10" r="4.6" fill="#2a1a0c"/><path d="M12,5.6 C14.4,8 14.4,10.2 12,12.4 C9.6,10.2 9.6,8 12,5.6Z" fill="#ffb347"/></svg></i>La casa que buscas</li><li><i><svg viewBox="0 0 24 24"><path d="M12,23 C4,14 4,2 12,2 C20,2 20,14 12,23Z" fill="#9c2a20" stroke="#3a2614" stroke-width="1.2"/><circle cx="12" cy="10" r="3.4" fill="#f2e3b4"/></svg></i>Entrada del pueblo</li><li><i><svg viewBox="0 0 24 24"><path d="M3,12 L12,4 L21,12 L21,20 L3,20Z" fill="#5d6579" stroke="#252936" stroke-width="1.2"/><rect x="9" y="13" width="3.4" height="3" fill="#ffd778"/></svg></i>Casas con luces encendidas</li><li><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#4f86e0" stroke="#fff" stroke-width="2"/></svg></i>Tú (con el GPS)</li></ul><p>Las llamas del candil de Pegollín se esconden en las casas del pueblo.</p></div>
   <div class="md-row">
     <button type="button" class="primary" id="mdGps">📍 ¿Dónde estoy?</button>
     <button type="button" id="mdZoom">Ver todo el pueblo</button>
@@ -1462,7 +1532,7 @@
   });
   var hasProgress = state.some(function(v){ return v > 0; });
   document.getElementById("howtoDetails").open = !hasProgress;
-  if(hasProgress && location.hash !== "#demo-final"){ document.getElementById("pistas").scrollIntoView(); }
+  if(hasProgress){ document.getElementById("pistas").scrollIntoView(); }
   grid.addEventListener("click", function(ev){
     var hb = ev.target.closest(".hint-btn");
     if(!hb) return;
@@ -1470,8 +1540,7 @@
     render();
   });
 
-  // Vista previa del final para quien organiza: abrir la página con #demo-final (no guarda nada en el móvil)
-  if(location.hash === "#demo-final"){ state = new Array(PEGOLLINOS.length).fill(2); }
+  /*PRUEBA-FINAL*/
 
   render();
 })();
@@ -1602,65 +1671,177 @@
   var NS = "http://www.w3.org/2000/svg";
   var dlg = document.getElementById("mapDlg"), svg = document.getElementById("mdSvg");
   var gpsBtn = document.getElementById("mdGps"), zoomBtn = document.getElementById("mdZoom"), note = document.getElementById("mdNote");
-  var gpsG, pinsG, decoG, compassG, scaleG, watchId = null, zoomed = true, target = null;
+  var titleG, labG, gpsG, pinsG, decoG, compassG, scaleG, watchId = null, zoomed = true, target = null;
   var NOTE0 = note.textContent;
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
   var rcls = { residential:"res", service:"res", unclassified:"main", tertiary:"main", footway:"min", track:"min" };
   var built = false;
+  function mkrnd(a){ return function(){ a = (a * 1664525 + 1013904223) % 4294967296; return a / 4294967296; }; }
+  function parsePts(str){
+    var q = str.trim().split(/\s+/).map(function(t){ var a = t.split(","); return [parseFloat(a[0]), parseFloat(a[1])]; });
+    if(q.length > 2 && q[0][0] === q[q.length-1][0] && q[0][1] === q[q.length-1][1]) q.pop();
+    return q;
+  }
+  function segDist(px, py, a, b){
+    var dx = b[0]-a[0], dy = b[1]-a[1], l2 = dx*dx + dy*dy, t = l2 ? ((px-a[0])*dx + (py-a[1])*dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t)); var qx = a[0] + t*dx, qy = a[1] + t*dy; return Math.sqrt((px-qx)*(px-qx) + (py-qy)*(py-qy));
+  }
+  function polyArea(q){ var a = 0; for(var i = 0; i < q.length; i++){ var j = (i + 1) % q.length; a += q[i][0]*q[j][1] - q[j][0]*q[i][1]; } return a / 2; }
+  function mix(c1, c2, t){
+    var a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+    function ch(sh){ return Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t); }
+    return "rgb(" + ch(16) + "," + ch(8) + "," + ch(0) + ")";
+  }
+  function pts2s(q, dx, dy){ return q.map(function(v){ return (v[0] + dx).toFixed(1) + "," + (v[1] + dy).toFixed(1); }).join(" "); }
+  var curK = 1, labK = 1.5, pinK = 1.7;
+  function cartouche(parent, x, y, text, rot, k){
+    var w = text.length * 3.3 + 9, h = 11.5;
+    var g = el("g", { transform:"translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + (rot || -1.5) + ") scale(" + (k || 1) + ")" }, parent);
+    el("rect", { x:-w/2 + 1.2, y:-h/2 + 1.4, width:w, height:h, rx:2, fill:"rgba(10,20,10,.45)" }, g);
+    el("rect", { x:-w/2, y:-h/2, width:w, height:h, rx:2, fill:"#efe0b4", stroke:"#6b4a30", "stroke-width":.9 }, g);
+    el("rect", { x:-w/2 + 1.6, y:-h/2 + 1.6, width:w - 3.2, height:h - 3.2, rx:1.2, fill:"none", stroke:"#b8975a", "stroke-width":.5 }, g);
+    var t = el("text", { y:2.3, "class":"cart" }, g); t.textContent = text;
+    return g;
+  }
+  function drawHouse(parent, q, barn){
+    var H = barn ? 5.2 : 3.8, sgn = polyArea(q) > 0 ? 1 : -1, n = q.length, i;
+    el("polygon", { points:pts2s(q, 2.4, 1.8), fill:"rgba(8,20,10,.42)" }, parent);
+    for(i = 0; i < n; i++){
+      var a = q[i], b = q[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx*dx + dy*dy) || 1;
+      var nx = sgn * dy / len, ny = -sgn * dx / len;
+      if(ny > 0.05){
+        var lit = (1 - nx) / 2;
+        el("polygon", { points:a[0] + "," + a[1] + " " + b[0] + "," + b[1] + " " + b[0] + "," + (b[1] - H) + " " + a[0] + "," + (a[1] - H),
+          fill:mix("#6f5c42", "#cdb78c", .2 + .65 * lit), stroke:"#33261a", "stroke-width":.35, "stroke-linejoin":"round" }, parent);
+        if(len > 6.5){
+          var tt = len > 12 ? [.3, .7] : [.5];
+          tt.forEach(function(t){
+            var wx = a[0] + dx * t, wy = a[1] + dy * t - H * .5;
+            el("circle", { cx:wx.toFixed(1), cy:wy.toFixed(1), r:4.8, fill:"url(#hglow)", opacity:.8 }, parent);
+            el("rect", { x:(wx - .95).toFixed(1), y:(wy - .8).toFixed(1), width:1.9, height:1.6, fill:"#ffd778", stroke:"#5b3b16", "stroke-width":.25 }, parent);
+          });
+        }
+      }
+    }
+    el("polygon", { points:pts2s(q, 0, -H), fill:barn ? "#98553a" : "#5d6579", stroke:"#252936", "stroke-width":.55, "stroke-linejoin":"round" }, parent);
+    var cx = 0, cy = 0; q.forEach(function(v){ cx += v[0]; cy += v[1]; }); cx /= n; cy /= n;
+    var inner = q.map(function(v){ return [cx + (v[0] - cx) * .58, cy + (v[1] - cy) * .58]; });
+    el("polygon", { points:pts2s(inner, 0, -H - .5), fill:barn ? "#b86d48" : "#727c92", opacity:.85 }, parent);
+  }
   function build(){
     if(built) return; built = true;
-    // pergamino: fondo liso + grano de papel (filtro SVG, sin imágenes)
-    var defs = el("defs", {}, svg);
-    var f = el("filter", { id:"paper", x:"0", y:"0", width:"100%", height:"100%" }, defs);
-    el("feTurbulence", { type:"fractalNoise", baseFrequency:".9", numOctaves:"2", seed:"7", result:"n" }, f);
-    el("feColorMatrix", { "in":"n", type:"matrix", values:"0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .5 -.12" }, f);
-    el("rect", { x:-2000, y:-2000, width:5000, height:5000, fill:"#e8d9b0" }, svg);
-    el("rect", { x:-2000, y:-2000, width:5000, height:5000, filter:"url(#paper)", opacity:".55" }, svg);
-    BUILDINGS.forEach(function(p, i){ el("polygon", { points:p, "class":"b" + (BTYPES[i] ? " " + BTYPES[i] : "") }, svg); });
-    ROADS.forEach(function(r){ el("polyline", { points:r.pts, "class":"rd " + (rcls[r.type] || "min") }, svg); });
-    LANDMARKS.forEach(function(l){ var g = el("g", { "class":"lm" }, svg); el("circle", { cx:l.x, cy:l.y, r:3 }, g); var t = el("text", { x:l.x+6, y:l.y+2.5 }, g); t.textContent = l.label; });
+    var defs = el("defs", {}, svg), rnd = mkrnd(20261205);
+    function stop(g, o, c, op){ el("stop", { offset:o, "stop-color":c, "stop-opacity":op }, g); }
+    var g1 = el("radialGradient", { id:"ground", cx:".48", cy:".58", r:".8" }, defs);
+    stop(g1, "0", "#7aa24a", 1); stop(g1, ".45", "#4d7d38", 1); stop(g1, "1", "#223f29", 1);
+    var g2 = el("radialGradient", { id:"glow" }, defs);
+    stop(g2, "0", "#ffd45a", .95); stop(g2, ".4", "#f3a43a", .5); stop(g2, "1", "#f3a43a", 0);
+    var g3 = el("radialGradient", { id:"hglow" }, defs);
+    stop(g3, "0", "#ffd479", .95); stop(g3, ".5", "#f0a640", .32); stop(g3, "1", "#f0a640", 0);
+    var g4 = el("linearGradient", { id:"sky", x1:0, y1:0, x2:0, y2:1 }, defs);
+    stop(g4, "0", "#0e2340", .6); stop(g4, ".5", "#0e2340", 0);
+    var gs = el("radialGradient", { id:"spot" }, defs);
+    stop(gs, "0", "#06120a", 0); stop(gs, ".085", "#06120a", 0); stop(gs, ".2", "#06120a", .34); stop(gs, "1", "#06120a", .34);
+    var g5 = el("radialGradient", { id:"warm" }, defs);
+    stop(g5, "0", "#ffc66e", .28); stop(g5, "1", "#ffc66e", 0);
+    var fb = el("filter", { id:"blur12", x:"-30%", y:"-30%", width:"160%", height:"160%" }, defs); el("feGaussianBlur", { stdDeviation:11 }, fb);
+    var fg = el("filter", { id:"grass", x:0, y:0, width:"100%", height:"100%" }, defs);
+    el("feTurbulence", { type:"fractalNoise", baseFrequency:".075", numOctaves:3, seed:6, result:"n" }, fg);
+    el("feColorMatrix", { "in":"n", type:"matrix", values:"0 0 0 0 .08  0 0 0 0 .2  0 0 0 0 .06  1.3 0 0 0 -.42" }, fg);
+    // el terreno, los caminos, el bosque y las casas vienen pintados en mapa/aciera.webp (python pintar_mapa.py)
+    el("image", { href:"mapa/aciera.webp", x:0, y:0, width:VW, height:VH, preserveAspectRatio:"none" }, svg);
+    // rótulos del pueblo
+    labG = el("g", {}, svg);
     pinsG = el("g", {}, svg); gpsG = el("g", {}, svg);
     // brújula y escala, siempre del mismo tamaño en pantalla
     decoG = el("g", { "class":"deco" }, svg);
     compassG = el("g", {}, decoG);
-    el("circle", { "class":"ink", r:15, "stroke-width":1.1 }, compassG);
-    el("polygon", { "class":"solid", points:"0,-24 4,0 0,5 -4,0" }, compassG);
-    el("polygon", { "class":"ink", points:"0,24 4,0 0,-5 -4,0", "stroke-width":1 }, compassG);
-    el("polygon", { "class":"ink", points:"-24,0 0,-4 24,0 0,4", "stroke-width":1 }, compassG);
-    var cn = el("text", { y:-29, "font-size":10 }, compassG); cn.textContent = "N";
+    el("circle", { "class":"ink", r:20, "stroke-width":1.3 }, compassG);
+    el("circle", { "class":"ink", r:16, "stroke-width":.7 }, compassG);
+    el("polygon", { "class":"ink", points:"0,-15 2.6,-2.6 15,0 2.6,2.6 0,15 -2.6,2.6 -15,0 -2.6,-2.6", "stroke-width":.9, transform:"rotate(45)" }, compassG);
+    el("polygon", { "class":"solid", points:"0,-32 5,-4 0,7 -5,-4" }, compassG);
+    el("polygon", { "class":"ink", points:"0,32 5,4 0,-7 -5,4", "stroke-width":1.1 }, compassG);
+    el("polygon", { "class":"ink", points:"-32,0 -4,-5 7,0 -4,5", "stroke-width":1.1 }, compassG);
+    el("polygon", { "class":"ink", points:"32,0 4,-5 -7,0 4,5", "stroke-width":1.1 }, compassG);
+    [["N", 0, -37], ["S", 0, 45], ["E", 41, 4], ["O", -41, 4]].forEach(function(L){ var t = el("text", { x:L[1], y:L[2], "font-size":12 }, compassG); t.textContent = L[0]; });
+    titleG = el("g", {}, decoG);
+    el("rect", { x:2, y:3, width:158, height:50, rx:3, fill:"rgba(10,20,10,.5)" }, titleG);
+    el("rect", { width:158, height:50, rx:3, fill:"#efe0b4", stroke:"#6b4a30", "stroke-width":1.2 }, titleG);
+    el("rect", { x:3, y:3, width:152, height:44, rx:2, fill:"none", stroke:"#b8975a", "stroke-width":.7 }, titleG);
+    var tl = el("g", { transform:"translate(18,36) scale(.9)" }, titleG);
+    el("path", { d:"M-4,-17 C-4,-23 4,-23 4,-17", fill:"none", stroke:"#2a1a0c", "stroke-width":1.5, "stroke-linecap":"round" }, tl);
+    el("rect", { x:-5, y:-17, width:10, height:3, rx:1, fill:"#2a1a0c" }, tl);
+    el("rect", { x:-5.5, y:-14, width:11, height:13, rx:2, fill:"#fff0b8", stroke:"#2a1a0c", "stroke-width":1.5 }, tl);
+    el("path", { d:"M0,-12 C3,-9 3,-5 0,-3 C-3,-5 -3,-9 0,-12Z", fill:"#e0861a" }, tl);
+    el("rect", { x:-6.5, y:-1, width:13, height:3, rx:1, fill:"#2a1a0c" }, tl);
+    var t1 = el("text", { x:92, y:22, "class":"ttl", "font-size":15 }, titleG); t1.textContent = "La Ruta de Pegollín";
+    var t2 = el("text", { x:92, y:38, "class":"ttl2", "font-size":8.5 }, titleG); t2.textContent = "ACIERA · QUIRÓS";
     scaleG = el("g", {}, decoG);
     el("path", { "class":"ink", d:"M0,0 L0,-4 M0,-2 L50,-2 M50,0 L50,-4", "stroke-width":1.3 }, scaleG);
     var sc = el("text", { x:25, y:-7, "font-size":8 }, scaleG); sc.textContent = "50 m";
   }
+  function relabel(){
+    labG.innerHTML = "";
+    LANDMARKS.forEach(function(l){
+      if(/^Casa n/.test(l.label)) return;
+      var lx = l.x + 4, ly = l.y - 12 * labK;
+      if(target && Math.abs(lx - target.x) < 62 * labK + 20 && Math.abs(ly - target.y) < 22 * labK + 14) return;
+      cartouche(labG, lx, ly, l.label, -2, labK);
+    });
+  }
+  var PINPATH = "M0,0 C-9,-10 -9,-21 0,-21 C9,-21 9,-10 0,0Z";
   function drawPins(){
     pinsG.innerHTML = "";
+    if(target) el("circle", { cx:target.x, cy:target.y, r:900, fill:"url(#spot)", "pointer-events":"none" }, pinsG);
     PINS.forEach(function(p){
       if(p.special){
-        var g = el("g", { "class":"sp", transform:"translate(" + p.x + "," + p.y + ")" }, pinsG);
-        el("circle", { r:8 }, g); var t = el("text", {}, g); t.textContent = p.key === "entrada" ? "E" : "C";
+        var g = el("g", { transform:"translate(" + p.x + "," + p.y + ") scale(" + pinK + ")" }, pinsG);
+        el("path", { d:PINPATH, fill:"#9c2a20", stroke:"#f2e3b4", "stroke-width":1.4, "stroke-linejoin":"round" }, g);
+        el("circle", { cy:-13.5, r:3.6, fill:"#f2e3b4" }, g);
+        cartouche(pinsG, p.x, p.y + 9 * pinK, "Entrada del pueblo", -1, labK);
       } else if(target && p.key === target.key){
-        var h = el("g", { transform:"translate(" + p.x + "," + p.y + ")" }, pinsG);
-        el("circle", { "class":"lantern-glow", cy:-6, r:13 }, h);
-        el("path", { d:"M-4,-17 C-4,-23 4,-23 4,-17", fill:"none", stroke:"#3a2614", "stroke-width":1.5, "stroke-linecap":"round" }, h);
-        el("rect", { x:-5, y:-17, width:10, height:3, rx:1, fill:"#3a2614" }, h);
-        el("rect", { x:-5.5, y:-14, width:11, height:13, rx:2, fill:"#fff0b8", stroke:"#3a2614", "stroke-width":1.6 }, h);
-        el("path", { d:"M0,-12 C3,-9 3,-5 0,-3 C-3,-5 -3,-9 0,-12Z", fill:"#e0861a" }, h);
-        el("rect", { x:-6.5, y:-1, width:13, height:3, rx:1, fill:"#3a2614" }, h);
+        var h = el("g", { transform:"translate(" + p.x + "," + p.y + ") scale(" + pinK + ")" }, pinsG);
+        el("circle", { "class":"lantern-glow", cy:-12, r:34 }, h);
+        el("circle", { "class":"ring", cy:-9, r:19 }, h);
+        el("path", { d:PINPATH, fill:"#7a4a1d", stroke:"#f2e3b4", "stroke-width":1.5, "stroke-linejoin":"round" }, h);
+        el("circle", { cy:-13.5, r:6.6, fill:"#2a1a0c", stroke:"#f2e3b4", "stroke-width":.9 }, h);
+        el("path", { d:"M0,-19 C3,-15.5 3,-12.5 0,-9.5 C-3,-12.5 -3,-15.5 0,-19Z", fill:"#ffb347" }, h);
+        el("path", { d:"M0,-16.5 C1.4,-14.6 1.4,-13 0,-11.6 C-1.4,-13 -1.4,-14.6 0,-16.5Z", fill:"#fff0b8" }, h);
+        cartouche(pinsG, p.x, p.y + 12 * pinK, "Aquí brilla una llama", -1, labK);
       }
     });
   }
   function decor(x, y, w, h){
     var k = w / VW;
-    compassG.setAttribute("transform", "translate(" + (x + w - 36*k) + "," + (y + 44*k) + ") scale(" + k + ")");
+    compassG.setAttribute("transform", "translate(" + (x + w - 66*k) + "," + (y + 70*k) + ") scale(" + (k*1.2) + ")");
     scaleG.setAttribute("transform", "translate(" + (x + 12*k) + "," + (y + h - 12*k) + ") scale(" + k + ")");
+    titleG.setAttribute("transform", "translate(" + (x + 40*k) + "," + (y + 8*k) + ") scale(" + (k*.85) + ")");
+    titleG.setAttribute("display", w < VW ? "none" : "inline");
+  }
+  function villageBox(){
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    function add(x, y){ x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    BUILDINGS.forEach(function(str){ parsePts(str).forEach(function(v){ add(v[0], v[1]); }); });
+    PINS.forEach(function(p){ if(p.key === "entrada" || (target && p.key === target.key)) add(p.x, p.y - 20); add(p.x, p.y + 12); });
+    var w = Math.max(x1 - x0 + 50, (y1 - y0 + 50) * VW / VH);
+    w = Math.min(Math.max(w, 200), VW);
+    var h = w * VH / VW, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return { x:Math.min(Math.max(cx - w/2, 0), VW - w), y:Math.min(Math.max(cy - h/2, 0), VH - h), w:w, h:h };
   }
   function setView(){
-    if(!zoomed || !target){ svg.setAttribute("viewBox", "0 0 " + VW + " " + VH); decor(0, 0, VW, VH); zoomBtn.textContent = "Acercar a la casa"; return; }
-    var w = 170, h = w * VH / VW;
-    var x = Math.min(Math.max(target.x - w/2, 0), VW - w), y = Math.min(Math.max(target.y - h/2, 0), VH - h);
-    svg.setAttribute("viewBox", x + " " + y + " " + w + " " + h);
-    decor(x, y, w, h);
-    zoomBtn.textContent = "Ver todo el pueblo";
+    var vx, vy, vw, vh;
+    if(zoomed && target){
+      vw = 170; vh = vw * VH / VW;
+      vx = Math.min(Math.max(target.x - vw/2, 0), VW - vw); vy = Math.min(Math.max(target.y - vh/2, 0), VH - vh);
+      zoomBtn.textContent = "Ver el pueblo";
+    } else {
+      var b = villageBox(); vx = b.x; vy = b.y; vw = b.w; vh = b.h;
+      zoomBtn.textContent = "Acercar a la casa";
+    }
+    labK = Math.max(.6, vw * .0036); pinK = Math.max(.85, vw / 200);
+    svg.setAttribute("viewBox", vx + " " + vy + " " + vw + " " + vh);
+    decor(vx, vy, vw, vh);
+    drawPins(); relabel();
   }
   function gpsOff(){
     if(watchId !== null){ navigator.geolocation.clearWatch(watchId); watchId = null; }
