@@ -284,6 +284,7 @@
     padding:0 16px; min-height:42px; cursor:pointer;
   }
   .lock button:hover{ filter:brightness(1.06); }
+  .lock .here-btn{ align-self:flex-start; padding:0 18px; }
   .lock-msg{ margin:0; font-size:12.5px; color:var(--ember); }
   .map-link{
     align-self:flex-start; font-size:13px; font-weight:600; color:var(--gold);
@@ -841,14 +842,14 @@
 
   <div class="cta-wrap">
     <a class="cta" href="#pistas" id="ctaStart">Empezar a buscar las llamas</a>
-    <p class="cta-sub">Busca la casa de cada pista, lee el número del cartelito y escríbelo para abrir su pregunta.</p>
+    <p class="cta-sub">Busca la casa de cada pista y, cuando llegues, pulsa «Estoy aquí» para abrir su pregunta.</p>
   </div>
 
   <section class="howto">
     <details id="howtoDetails"><summary>Cómo se juega</summary>
     <ol>
       <li><span>Cada tarjeta trae una <strong>pista</strong> para llegar a una casa. Pulsa <strong>Ver en el plano</strong> para ver dónde está marcada y ve a buscarla, en el orden que quieras — sin entrar en fincas ni tocar la decoración de nadie, <strong>solo mirar</strong>.</span></li>
-      <li><span>Cada casa tiene un <strong>número</strong> a la vista. Cuando llegues, escríbelo en la tarjeta para abrirla: así Pegollín sabe que has estado allí.</span></li>
+      <li><span>Cuando llegues a la casa, pulsa <strong>«Estoy aquí»</strong> en su tarjeta para abrir la pregunta. No hace falta buscar ningún número.</span></li>
       <li><span>Fíjate bien en lo que han puesto los vecinos y responde la pregunta — solo se puede acertar si te has fijado de verdad. El progreso se queda guardado en este móvil aunque cierres la página.</span></li>
       <li><span>Al devolver todas las llamas, Pegollín te lo agradece con un mensaje y una imagen para guardar — no hace falta buscar a nadie ni validar nada.</span></li>
     </ol>
@@ -898,7 +899,7 @@
 
   <footer class="foot">
     <p class="credit">Aciera, Quirós — hecho por y para el pueblo.</p>
-    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 16768f1c</p>
+    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 481bda07</p>
   </footer>
 
 </div>
@@ -939,66 +940,66 @@
   // POOL = TODAS las casas que participan (pueden ser más de 12). A cada visitante le toca una selección
   // distinta de PER_GAME casas al azar, que se queda guardada en su móvil. Cada casa necesita un "code" único.
   var POOL = [
-    { pin:"p1", code:"1", name:"Capilla", clue:"Después de pasar el desvío al pueblo de El Llano, a mano derecha, es la segunda casa a la izquierda.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Cuántos sacos hay colgados en la fachada de la casa?",
-      options:[ {label:"Dos", emoji:"2️⃣"}, {label:"Cuatro", emoji:"4️⃣"}, {label:"Seis", emoji:"6️⃣"} ], correct:1 },
-    { pin:"p2", code:"2", name:"Casa 1 Jose Antonio", clue:"Donde cuelga el cencerro más grande, cerca de la <em>cuadra</em>.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color es la estrella de la puerta?",
-      options:[ {label:"Rojo", color:"#c23b2e"}, {label:"Dorado", color:"#c99a3d"}, {label:"Azul", color:"#2c5b96"} ], correct:1 },
-    { pin:"p3", code:"3", name:"Casa 2 Nacho/Sinaida", clue:"Justo al lado de la fuente del pueblo.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué hay colgado en la ventana?",
-      options:[ {label:"Un farolillo", emoji:"🏮"}, {label:"Una guirnalda", emoji:"🎀"}, {label:"Un cascabel", emoji:"🔔"} ], correct:0 },
-    { pin:"p4", code:"4", name:"Casa 3 Miguel/Lali", clue:"El <em>teyáu</em> más empinado, casi tocando las ramas de un árbol.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color son las luces del tejado?",
-      options:[ {label:"Blancas", color:"#f4efe1"}, {label:"Doradas", color:"#c99a3d"}, {label:"Multicolor", emoji:"🌈"} ], correct:2 },
-    { pin:"p5", code:"5", name:"Casa 4 Matilde", clue:"Tiene un <em>carru</em> de madera de adorno en la entrada, el que ya no sale al monte.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué lleva encima el carro?",
-      options:[ {label:"Un árbol pequeño", emoji:"🎄"}, {label:"Un muñeco de nieve", emoji:"⛄"}, {label:"Regalos", emoji:"🎁"} ], correct:0 },
-    { pin:"p6", code:"6", name:"Casa 5 Marcelina", clue:"La <em>corripa</em> de piedra, el corral pequeño nada más entrar al pueblo.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Cuántas estrellas hay en la pared?",
-      options:[ {label:"Dos", emoji:"2️⃣"}, {label:"Cuatro", emoji:"4️⃣"}, {label:"Seis", emoji:"6️⃣"} ], correct:1 },
-    { pin:"p7", code:"7", name:"Casa 6 Juan/Lola", clue:"Junto al palu de la luz más cercano a la fuente.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué están hechos los renos de delante?",
-      options:[ {label:"Madera", emoji:"🪵"}, {label:"Alambre", emoji:"🔧"}, {label:"Neumáticos viejos", emoji:"🛞"} ], correct:2 },
-    { pin:"p8", code:"8", name:"Casa 7 Patricia/Juan", clue:"El hórreo cuyo <em>corredor</em> da la vuelta entera a la casa.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Cuántos muñecos de nieve hay en el corredor?",
-      options:[ {label:"Uno", emoji:"1️⃣"}, {label:"Dos", emoji:"2️⃣"}, {label:"Ninguno", emoji:"0️⃣"} ], correct:0 },
-    { pin:"p9", code:"9", name:"Casa 8 Charo/Ramon", clue:"EJEMPLO: el muro bajo que sirve de banco junto al camino.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color es la guirnalda del muro?",
-      options:[ {label:"Verde", color:"#3f7d3f"}, {label:"Roja", color:"#c23b2e"}, {label:"Dorada", color:"#c99a3d"} ], correct:0 },
-    { pin:"p10", code:"10", name:"Lavadero", clue:"La <em>tenada</em> donde se guarda la leña para todo el invierno.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué hay encima de la leña?",
-      options:[ {label:"Un gorro de Papá Noel", emoji:"🎅"}, {label:"Un búho de madera", emoji:"🦉"}, {label:"Nada, está vacía", emoji:"🚫"} ], correct:0 },
-    { pin:"p11", code:"11", name:"Casa 9 Guti/Coloma", clue:"El balcón con más hileras de luces de todo el pueblo.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color son las luces del balcón?",
-      options:[ {label:"Azules", color:"#2c5b96"}, {label:"Blancas", color:"#f4efe1"}, {label:"Verdes", color:"#3f7d3f"} ], correct:1 },
-    { pin:"p12", code:"12", name:"Casa 10 Jesus/Alegria", clue:"EJEMPLO: la última, junto a la plaza del pueblo.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
+    { pin:"p1", code:"1", name:"Capilla", clue:"A la entrada del pueblo", hint2:"Cerca del reno iluminado", foto:"fotos/Capilla.jpg",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p2", code:"2", name:"Casa 1 Jose Antonio", clue:"Casa verde",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p3", code:"3", name:"Casa 2 Nacho/Sinaida", clue:"Tiene 2 estrellas en su fica iluminadas",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p4", code:"4", name:"Casa 3 Miguel/Lali", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p5", code:"5", name:"Casa 4 Matilde", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p6", code:"6", name:"Casa 5 Marce", clue:"Tenemos un banco para sentarte y hacerte una foto al lado de los búhos", hint2:"Sobre tu cabeza verás unos sacos",
+      question:"¿Cuántos sacos tenemos colgados?",
+      options:[ {label:"Dos"}, {label:"Cuatro", emoji:"4️⃣"}, {label:"Seis", emoji:"6️⃣"} ], correct:1 },
+    { pin:"p7", code:"7", name:"Casa 6 Juan/Lola", clue:"Casa con hórreo, la verás claramente desde la señal de desvio al Llanó",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p8", code:"8", name:"Casa 7 Patricia/Juan", clue:"En la Plaza Canor Fandos", hint2:"Tiene árboles en la antojana",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p9", code:"9", name:"Casa 8 Charo/Ramon", clue:"El la plaza Canor Fandos, sigue camino iluminado hasta encontrarla",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p10", code:"10", name:"Lavadero", clue:"A la salida del pueblo por la carretera", hint2:"No tiene perdida, sigue la carretera del pueblo subiendo hacia Tene", foto:"fotos/Lavadero.jpg",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p11", code:"11", name:"Casa 9 Guti/Coloma", clue:"Al lado del Bar del pueblo",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p12", code:"12", name:"Casa 10 Josefa", clue:"Pista en preparación: búscala con «Ver en el plano».", hint2:"Llegando al Centro Social",
       question:"¿Qué hay dibujado en el cartel de la puerta?",
       options:[ {label:"Una taza", emoji:"☕"}, {label:"Un trasgu", emoji:"🧙"}, {label:"Unas campanas", emoji:"🔔"} ], correct:0 },
-    { pin:"p13", code:"13", name:"Casa 11 Asociacion", clue:"Junto al pozo de piedra, al fondo de la calle.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Cuántos farolillos cuelgan de la puerta?",
-      options:[ {label:"Uno", emoji:"1️⃣"}, {label:"Tres", emoji:"3️⃣"}, {label:"Cinco", emoji:"5️⃣"} ], correct:1 },
-    { pin:"p14", code:"14", name:"Casa 12 Alcalde", clue:"Bajo el manzano más grande, a la entrada del pueblo.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color es el lazo del árbol?",
-      options:[ {label:"Rojo", color:"#c23b2e"}, {label:"Verde", color:"#3f7d3f"}, {label:"Dorado", color:"#c99a3d"} ], correct:0 },
-    { pin:"p15", code:"15", name:"Casa 13 Rosario", clue:"Junto al arroyo, cerca del puente de madera.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué lleva puesto el muñeco de la puerta?",
-      options:[ {label:"Un gorro", emoji:"🧢"}, {label:"Una bufanda", emoji:"🧣"}, {label:"Nada", emoji:"🚫"} ], correct:1 },
-    { pin:"p16", code:"16", name:"Casa 14 Gallegos", clue:"El hórreo con la puerta pintada de azul.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Cuántas estrellas cuelgan del corredor?",
-      options:[ {label:"Tres", emoji:"3️⃣"}, {label:"Cinco", emoji:"5️⃣"}, {label:"Siete", emoji:"7️⃣"} ], correct:1 },
-    { pin:"p17", code:"17", name:"Casa 15 Camino Llano", clue:"La que tiene una parra subiendo por la fachada.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué hay en la ventana de arriba?",
-      options:[ {label:"Una vela", emoji:"🕯️"}, {label:"Una estrella", emoji:"⭐"}, {label:"Un muñeco", emoji:"🧸"} ], correct:1 },
-    { pin:"p18", code:"18", name:"Casa 16 Gloria", clue:"La última del camino que sube hacia el monte.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color son las luces del portal?",
-      options:[ {label:"Blancas", color:"#f4efe1"}, {label:"Rojas", color:"#c23b2e"}, {label:"Azules", color:"#2c5b96"} ], correct:0 },
-    { pin:"p19", code:"19", name:"Casa 17 Matilde", clue:"Donde antes estaba la fragua, junto al camino de la iglesia.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿Qué hay colgado sobre la puerta?",
-      options:[ {label:"Una herradura", emoji:"🧲"}, {label:"Una estrella", emoji:"⭐"}, {label:"Una campana", emoji:"🔔"} ], correct:2 },
-    { pin:"p20", code:"20", name:"Casa 18 Luis Venta", clue:"La que tiene un nogal enorme pegado a la pared.", hint2:"EJEMPLO: otra pista más directa para llegar a esta casa, sin decir su número.",
-      question:"¿De qué color es el lazo del nogal?",
-      options:[ {label:"Rojo", color:"#c23b2e"}, {label:"Blanco", color:"#f4efe1"}, {label:"Dorado", color:"#c99a3d"} ], correct:0 }
+    { pin:"p13", code:"13", name:"Asociacion de vecinos", clue:"Identificada con cartel con nombre en madera,", hint2:"Tenemos muchos arboles iluminados", foto:"fotos/Centro_Social.jpg",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p14", code:"14", name:"Casa 12 Alcalde", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p15", code:"15", name:"Casa 13 Rosario", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p16", code:"16", name:"Casa 14 Gallegos", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p17", code:"17", name:"Casa 15 Camino Llano", clue:"En el desvio al Llano, primera casa a la derecha",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p18", code:"18", name:"Casa 16 Gloria", clue:"Pista en preparación: búscala con «Ver en el plano».",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p19", code:"19", name:"Casa 17 Matilde", clue:"Tenemos un gran portál de belen en  su exterior",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 },
+    { pin:"p20", code:"20", name:"Casa 18 Luis Venta", clue:"Tiene un photocall en su patio interior",
+      question:"Pregunta en preparación. ¿Has encontrado la casa?",
+      options:[ {label:"Sí, aquí estoy", emoji:"✅"}, {label:"Todavía no", emoji:"🔍"}, {label:"No estoy seguro", emoji:"🤔"} ], correct:0 }
   ];
 
   var STORAGE_KEY = "aciera-pegollinos-2026-v2";
@@ -1093,9 +1094,7 @@
       ((g.hint2 || g.foto) ? '<button class="hint-btn" type="button">💡 Necesito otra pista' + (g.foto ? ' (con foto)' : '') + '</button><div class="hint2" hidden>' + (g.hint2 ? '<p>' + g.hint2 + '</p>' : '') + (g.foto ? '<img class="hint-photo" src="' + g.foto + '" alt="Foto de la casa" loading="lazy">' : '') + '</div>' : '') +
       '<button class="map-link" type="button" data-pin="' + g.pin + '">🗺️ Ver en el plano</button>' +
       '<form class="lock" data-i="' + i + '" autocomplete="off">' +
-        '<label for="code' + i + '">Número de la casa</label>' +
-        '<div class="lock-row"><input id="code' + i + '" type="text" inputmode="numeric" maxlength="4" placeholder="Nº">' +
-        '<button type="submit">Abrir</button></div>' +
+        '<button type="submit" class="here-btn">📍 Estoy aquí · ver la pregunta</button>' +
         '<p class="lock-msg" aria-live="polite"></p>' +
       '</form>' +
       '<div class="quiz" data-i="' + i + '">' +
@@ -1196,7 +1195,7 @@
       card.classList.toggle("locked", st === 0);
       card.querySelector(".num").textContent = st === 0
         ? "Casa " + String(i+1).padStart(2,"0")
-        : "Casa nº " + PEGOLLINOS[i].code;
+        : "Casa " + String(i+1).padStart(2,"0");
       card.querySelector(".card-name").textContent = st === 0 ? "¿Qué casa es?" : PEGOLLINOS[i].name;
       card.querySelector(".lock").hidden = st !== 0;
       card.querySelector(".quiz").hidden = st === 0;
@@ -1493,20 +1492,11 @@
     if(!form) return;
     ev.preventDefault();
     var i = Number(form.getAttribute("data-i"));
-    var input = form.querySelector("input");
-    var msg = form.querySelector(".lock-msg");
-    if(normCode(input.value) === normCode(PEGOLLINOS[i].code)){
-      state[i] = 1;
-      saveState(state);
-      input.value = ""; msg.textContent = "";
-      render();
-      cards[i].classList.add("just-found");
-      setTimeout(function(){ cards[i].classList.remove("just-found"); }, 450);
-    } else {
-      msg.textContent = "Ese número no es el de esta casa. Repasa la pista, mira el plano y busca bien el cartel.";
-      input.classList.add("wrong");
-      setTimeout(function(){ input.classList.remove("wrong"); }, 350);
-    }
+    state[i] = 1;
+    saveState(state);
+    render();
+    cards[i].classList.add("just-found");
+    setTimeout(function(){ cards[i].classList.remove("just-found"); }, 450);
   });
 
   var confirming = false;
@@ -1943,7 +1933,7 @@
     else if(d > 100){ say("❄️", "Fresquito. Todavía te queda camino hasta la próxima llama.", weak); }
     else if(d > 50){ say("🌤️", "Templado… Algo se nota en el aire. ¡Sigue por aquí!", weak); }
     else if(d > 20){ say("🔥", "¡Caliente, caliente! Hay una llama cerca. Mira los adornos de las casas.", weak); }
-    else { say("🌋", "¡Te estás quemando! Una llama está aquí al lado. ¡Busca el cartelito con el número!", weak); }
+    else { say("🌋", "¡Te estás quemando! Una llama está aquí al lado. ¡Fíjate bien en los adornos de la casa!", weak); }
   }
   btn.addEventListener("click", function(){
     if(watchId !== null){ stop(); return; }
