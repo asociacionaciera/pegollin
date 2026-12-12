@@ -434,6 +434,7 @@
   @keyframes shake{
     25%{ transform:translateX(-3px); } 75%{ transform:translateX(3px); }
   }
+  .found-note[hidden], .hint2[hidden], .quiz[hidden]{ display:none !important; }
   .found-note{
     margin:0; font-size:13.5px; font-weight:600; color:var(--gold);
     display:flex; align-items:center; gap:8px; flex-wrap:wrap;
@@ -899,7 +900,7 @@
 
   <footer class="foot">
     <p class="credit">Aciera, Quirós — hecho por y para el pueblo.</p>
-    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión ad7a95f4</p>
+    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 969336bf</p>
   </footer>
 
 </div>
@@ -1194,8 +1195,8 @@
       card.classList.toggle("found", isFound);
       card.classList.toggle("locked", st === 0);
       card.querySelector(".num").textContent = st === 0
-        ? "Casa " + String(i+1).padStart(2,"0")
-        : "Casa " + String(i+1).padStart(2,"0");
+        ? "Parada " + String(i+1).padStart(2,"0")
+        : "Parada " + String(i+1).padStart(2,"0");
       card.querySelector(".card-name").textContent = st === 0 ? "¿Qué casa es?" : PEGOLLINOS[i].name;
       card.querySelector(".lock").hidden = st !== 0;
       card.querySelector(".quiz").hidden = st === 0;
