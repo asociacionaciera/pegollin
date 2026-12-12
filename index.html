@@ -900,7 +900,7 @@
 
   <footer class="foot">
     <p class="credit">Aciera, Quirós — hecho por y para el pueblo.</p>
-    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión 969336bf</p>
+    <p class="credit" style="opacity:.55;margin-top:6px;font-size:11px">versión c2eb28ef</p>
   </footer>
 
 </div>
@@ -1498,6 +1498,11 @@
     render();
     cards[i].classList.add("just-found");
     setTimeout(function(){ cards[i].classList.remove("just-found"); }, 450);
+    // al abrir la pregunta, llevarla a la vista (al ocultarse el boton la pagina se recoloca)
+    var q = cards[i].querySelector(".quiz");
+    setTimeout(function(){
+      if(q && q.scrollIntoView){ q.scrollIntoView({ behavior:"smooth", block:"center" }); }
+    }, 60);
   });
 
   var confirming = false;
